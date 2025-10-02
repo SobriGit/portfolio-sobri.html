@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobri Properti - Rumah Subsidi Jember</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #333;
+            --background-color: #f4f7f6;
+            --card-background: #fff;
+            --text-color: #555;
+            --heading-color: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--card-background);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .logo a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            /* Tautan gambar latar belakang kustom */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://raw.githubusercontent.com/SobriGit/SobriGit1/8497dc4b3e124aab050e3e6f518f6225e11efc21/fdb18ad3f78e318b726c221ef64d41c9.jpg') no-repeat center center/cover;
+            color: white;
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        
+        .hero h1, .hero p {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: auto;
+        }
+        
+        .greeting-section {
+            background: var(--card-background);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-top: -40px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .greeting-section h2 {
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--heading-color);
+            margin: 60px 0 20px;
+            font-weight: 600;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        .section-title-container {
+            text-align: center;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding-bottom: 40px;
+        }
+
+        .property-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            position: relative;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        .property-card img:hover {
+            transform: scale(1.02);
+        }
+        
+        .promo-badge {
+            background: #ff5722;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-info h3 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .property-info p, .property-info ul {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .property-info ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+
+        .property-info ul li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .property-info ul li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .contact-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: background 0.3s ease-in-out;
+        }
+        
+        .contact-btn:hover {
+            background: #0056b3;
+        }
+
+        .about-section {
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 50px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://unsplash.com/photos/a-white-room-with-a-chair-and-a-plant-F2c3k7p0JbA/download?ixid=M3wzODg2MjF8MHwxfHNlYXJjaHwyMHx8bW9kZXJuJTIwcm9vbXxlbnwwfHx8fDE2OTU3NjIxMTR8MA&force=true') no-repeat center center/cover;
+            color: white;
+            border-radius: 12px;
+        }
+        
+        .about-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .about-section p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            animation: zoomIn 0.3s ease-out;
+        }
+        
+        .lightbox-caption {
+            margin-top: 15px;
+            text-align: center;
+            color: #ccc;
+            font-size: 1.2rem;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-lightbox:hover,
+        .close-lightbox:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .property-card, .greeting-section, .about-section {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+            .lightbox-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            .close-lightbox {
+                font-size: 30px;
+                top: 10px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo"><a href="#">Sobri Properti</a></div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Wujudkan Impian Punya Rumah di Jember</h1>
+        <p>Solusi mudah dan cepat untuk memiliki rumah subsidi terbaik. Kami siap bantu sampai Anda serah terima kunci!</p>
+    </div>
+    
+    <div class="greeting-section">
+        <div class="container">
+            <h2>Selamat Datang di Sobri Properti!</h2>
+            <p>Halo, saya **Sobri**. Dengan senang hati saya akan membantu Anda menemukan rumah impian di Jember. Lihat berbagai pilihan perumahan subsidi terbaik di bawah ini yang siap Anda miliki.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title-container">
+            <h2 class="section-title">PROMO SPESIAL BULAN OKTOBER 🎉</h2>
+        </div>
+        
+        <div class="property-grid">
+            <div class="property-card">
+                <div class="promo-badge">PROMO</div>
+                <img src="https://raw.githubusercontent.com/SobriGit/SobriGit1/main/IMG-20251002-WA0013.jpg" alt="Queen Cempaka Hill" onclick="openLightbox(this)">
+                <div class="property-info">
+                    <h3>🏡 QUEEN CEMPAKA HILL</h3>
+                    <p>Lokasi: **Gebang, Jember**</p>
+                    <p>Rumah subsidi dengan **PROMO HEBOH**:</p>
+                    <ul>
+                        <li>ITJ hanya 500rb!</li>
+                        <li>Free Pagar Belakang</li>
+                        <li>Free Kipas Angin</li>
+                        <li>Free Magicom</li>
+                        <li>Free Biaya Realisasi, BPHTB, & BBN</li>
+                    </ul>
+                    <p>Spesifikasi: 2 Kamar Tidur, 1 Kamar Mandi, Ruang Tamu, Carport.</p>
+                    <p>Keunggulan Lokasi:</p>
+                    <ul>
+                        <li>Dekat RS Citra Husada</li>
+                        <li>Dekat Pasar Gebang & Pasar Tanjung</li>
+                        <li>Dekat Alun-Alun Kota</li>
+                    </ul>
+                    <a href="https://wa.me/6283837330214?text=Halo%20Sobri,%20saya%20tertarik%20dengan%20promo%20rumah%20di%20QUEEN%20CEMPAKA%20HILL.%20Bisa%20berikan%20informasi%20lebih%20lanjut?" class="contact-btn">Hubungi Sobri Sekarang</a>
+                </div>
+            </div>
+            
+            <div class="property-card">
+                <div class="promo-badge">UTJ 500rb!</div>
+                <img src="https://raw.githubusercontent.com/SobriGit/SobriGit1/main/IMG_20251002_185643.JPG" alt="Amartha Land" onclick="openLightbox(this)">
+                <div class="property-info">
+                    <h3>📍 AMARTHA LAND</h3>
+                    <p>Lokasi: **Dekat Kota**</p>
+                    <p>Tipe Terbesar 36/72 dengan Kualitas Mewah!</p>
+                    <ul>
+                        <li>Uang Muka **Rp 0,-**</li>
+                        <li>Angsuran FLAT mulai 1 jutaan</li>
+                        <li>Free BBN & BPHTB</li>
+                    </ul>
+                    <p>Keunggulan Lokasi:</p>
+                    <ul>
+                        <li>5 menit ke Kampus UNEJ & 3 menit ke Kampus POLTEK</li>
+                        <li>7 menit ke Stasiun Jember & Alun-Alun</li>
+                        <li>3 menit ke Pondok Pesantren Nuris</li>
+                    </ul>
+                    <a href="https://wa.me/6283837330214?text=Halo%20Sobri,%20saya%20tertarik%20dengan%20rumah%20di%20AMARTHA%20LAND.%20Bisa%20berikan%20informasi%20lebih%20lanjut?" class="contact-btn">Info & Survey Lokasi</a>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="promo-badge">SUBSIDI</div>
+                <img src="https://raw.githubusercontent.com/SobriGit/SobriGit1/main/IMG_20251002_185813.JPG" alt="Devanka Land" onclick="openLightbox(this)">
+                <div class="property-info">
+                    <h3>🏠✨ DEVANKA LAND</h3>
+                    <p>Lokasi: **Wirolegi, Sumbersari, Jember**</p>
+                    <p>Rumah subsidi dengan luas tanah **66m² & 72m²**!</p>
+                    <ul>
+                        <li>Spesifikasi: 2 Kamar Tidur, 1 Kamar Mandi, Taman, Sisa tanah (dapur).</li>
+                        <li>Listrik 900 Watt & Air Sumur.</li>
+                    </ul>
+                    <p>Keunggulan Lokasi:</p>
+                    <ul>
+                        <li>Dekat SMP 9 Jember & RS Muhammadiyah</li>
+                        <li>Dekat Pom Bensin & Jalur Provinsi Jember-Banyuwangi</li>
+                    </ul>
+                    <a href="https://wa.me/6283837330214?text=Halo%20Sobri,%20saya%20tertarik%20dengan%20rumah%20di%20DEVANKA%20LAND.%20Bisa%20berikan%20informasi%20lebih%20lanjut?" class="contact-btn">Cek Lokasi & Booking</a>
+                </div>
+            </div>
+            
+            <div class="property-card">
+                <div class="promo-badge">Terlaris!</div>
+                <img src="https://raw.githubusercontent.com/SobriGit/SobriGit1/main/IMG-20250804-WA0006.jpg" alt="Mahkota Raya Rengganis" onclick="openLightbox(this)">
+                <div class="property-info">
+                    <h3>🏡 MAHKOTA RAYA RENGGANIS</h3>
+                    <p>Lokasi: **Blok Depan (Strategis)**</p>
+                    <p>Rumah Terlaris se-Jawa Timur dengan lokasi emas!</p>
+                    <ul>
+                        <li>Tanda Jadi hanya **Rp3.000.000,-**</li>
+                        <li>Cicilan super ringan mulai **1 jutaan/bulan**</li>
+                        <li>Legalitas aman, proses KPR dibantu tuntas!</li>
+                    </ul>
+                    <p>Keunggulan Lokasi:</p>
+                    <ul>
+                        <li>Selangkah ke PoliJe & UNEJ</li>
+                        <li>Dikelilingi berbagai kampus dan fasilitas umum</li>
+                    </ul>
+                    <a href="https://wa.me/6283837330214?text=Halo%20Sobri,%20saya%20tertarik%20dengan%20rumah%20di%20MAHKOTA%20RAYA%20RENGGANIS.%20Bisa%20berikan%20informasi%20lebih%20lanjut?" class="contact-btn">Booking Sekarang</a>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="promo-badge">Tanpa DP!</div>
+                <img src="https://raw.githubusercontent.com/SobriGit/SobriGit1/main/IMG_20251002_185720.JPG" alt="Rembangan Hill Residence" onclick="openLightbox(this)">
+                <div class="property-info">
+                    <h3>🏡 REMBANGAN HILL RESIDENCE</h3>
+                    <p>Lokasi: **Rembangan, Jember**</p>
+                    <p>Subsidi dengan **luas tanah terluas**!</p>
+                    <ul>
+                        <li>DP **Rp 0,-** Sampai Realisasi!</li>
+                        <li>**Gratis** biaya realisasi, balik nama, dan kelebihan tanah.</li>
+                        <li>Cicilan ringan hanya **1.072.000 FLAT** sampai lunas.</li>
+                    </ul>
+                    <p>Keunggulan Lokasi:</p>
+                    <ul>
+                        <li>3 menit ke RSUD & Kampus Soebandi</li>
+                        <li>9 menit ke RS DKT & RS Jember Klinik</li>
+                        <li>7 menit ke Stasiun & Alun-Alun Jember</li>
+                    </ul>
+                    <a href="https://wa.me/6283837330214?text=Halo%20Sobri,%20saya%20tertarik%20dengan%20rumah%20di%20REMBANGAN%20HILL%20RESIDENCE.%20Bisa%20berikan%20informasi%20lebih%20lanjut?" class="contact-btn">Hubungi untuk Solusi BI Checking</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="about-section">
+        <div class="container">
+            <h2>Tentang Sobri Properti</h2>
+            <p>Sebagai marketing properti terpercaya di Jember, saya berdedikasi membantu Anda menemukan hunian impian dengan proses yang mudah, transparan, dan terpercaya. Percayakan pencarian properti Anda kepada saya, dan saya akan pastikan Anda mendapatkan penawaran terbaik. Jangan ragu untuk menghubungi saya kapan saja!</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sobri Properti. All Rights Reserved.</p>
+            </p>
+        </div>
+    </footer>
+
+    
+<div id="myLightbox" class="lightbox" style="display: none;">
+        <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="img01">
+        <div id="caption" class="lightbox-caption"></div>
+    </div>
+
+    <script>
+        function openLightbox(element) {
+            var lightbox = document.getElementById("myLightbox");
+            var lightboxImg = document.getElementById("img01");
+            var captionText = document.getElementById("caption");
+            
+            lightbox.style.display = "flex";
+            lightboxImg.src = element.src;
+            captionText.innerHTML = element.alt;
+        }
+
+        function closeLightbox() {
+            var lightbox = document.getElementById("myLightbox");
+            lightbox.style.display = "none";
+        }
+        
+        var lightbox = document.getElementById("myLightbox");
+        lightbox.addEventListener('click', function(event) {
+            if (event.target == lightbox) {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+</html>
